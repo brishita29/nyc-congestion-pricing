@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: dim_zones
+    description: >
+      TLC taxi zones with Congestion Relief Zone status. Status is derived from the data:
+      a Manhattan zone whose own intra-zone trips carry the CBD fee at least 60% of the time
+      is inside the zone; 10-60% is a boundary zone (straddles 60th St) and is excluded from
+      the causal comparison.
+    columns:
+      - name: zone_id
+        data_tests: [unique, not_null]
+      - name: crz_status
+        data_tests:
+          - not_null
+          - accepted_values: {arguments: {values: ['crz', 'boundary', 'outside', 'airport', 'unknown']}}
+    data_tests:
+      - min_row_count: {arguments: {min_rows: 265}}
+
+  - name: fct_trips_daily_zone
+    description: Valid trips per day, service, provider, pickup zone and drop-off zone class. The base of the metric layer.
+    data_tests:
+      - unique_combination:
+          arguments:
+            combination_of_columns: [trip_date, is_peak_toll_period, service, provider, pu_zone_id, do_crz_status]
+    columns:
+      - name: trip_date
+        data_tests: [not_null]
+      - name: trips
+        data_tests:
+          - not_null
+          - value_between: {arguments: {min_value: 1, max_value: 5000000}}
+      - name: trip_flow
+        data_tests:
+          - accepted_values: {arguments: {values: ['within_crz', 'crz_inbound', 'crz_outbound', 'outside_only', 'other']}}
+      - name: cbd_fee
+        description: CBD congestion fee collected on these trips (USD). Must be zero before 5 Jan 2025 (see singular test).
+        data_tests: [not_null]
+
+  - name: fct_trips_hourly_segment
+    description: Valid trips per day, hour, service, pickup borough and trip flow.
+    data_tests:
+      - unique_combination:
+          arguments:
+            combination_of_columns: [trip_date, pickup_hour, is_peak_toll_period, service, pu_borough, pu_crz_status, do_crz_status]
+    columns:
+      - name: pickup_hour
+        data_tests:
+          - not_null
+          - value_between: {arguments: {min_value: 0, max_value: 23}}
+
+  - name: fct_zone_weekly_panel
+    description: >
+      Pickup zone x ISO week x service x trip flow x toll period panel for the causal models.
+      Flows: within_crz (treated), crz_inbound / crz_outbound (treated, boundary-crossing),
+      outside_only (control).
+    data_tests:
+      - unique_combination:
+          arguments:
+            combination_of_columns: [week_start, service, pu_zone_id, trip_flow, toll_period]
+    columns:
+      - name: avg_speed_mph
+        description: Ratio of total miles to total hours. Checked on cells with 20+ trips (tiny cells are noisy).
+        data_tests:
+          - not_null
+          - value_between:
+              arguments: {min_value: 2, max_value: 60}
+              config: {where: "trips >= 20"}
+      - name: is_treated
+        data_tests: [not_null]
+      - name: toll_period
+        data_tests:
+          - accepted_values: {arguments: {values: ['peak', 'overnight']}}
+
+  - name: fct_data_quality_monthly
+    description: Raw-to-valid reconciliation per service and source month.
+    data_tests:
+      - unique_combination:
+          arguments:
+            combination_of_columns: [source_month, service]
+    columns:
+      - name: valid_share
+        description: Share of raw rows passing every validity rule. A month below 85% fails the build.
+        data_tests:
+          - value_between: {arguments: {min_value: 0.85, max_value: 1}}

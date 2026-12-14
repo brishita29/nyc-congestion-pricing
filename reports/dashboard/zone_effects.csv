@@ -1,0 +1,252 @@
+flow,flow_label,pu_zone_id,zone_name,borough,effect_pct,post_trips
+within_crz,Within the zone,232,Two Bridges/Seward Park,Manhattan,3.43,1136000
+within_crz,Within the zone,246,West Chelsea/Hudson Yards,Manhattan,3.41,3991326
+within_crz,Within the zone,13,Battery Park City,Manhattan,2.99,1586252
+within_crz,Within the zone,50,Clinton West,Manhattan,2.65,1604598
+within_crz,Within the zone,88,Financial District South,Manhattan,2.64,823612
+within_crz,Within the zone,261,World Trade Center,Manhattan,2.61,1147798
+within_crz,Within the zone,224,Stuy Town/Peter Cooper Village,Manhattan,2.44,663298
+within_crz,Within the zone,4,Alphabet City,Manhattan,2.41,913349
+within_crz,Within the zone,233,UN/Turtle Bay South,Manhattan,2.15,1811195
+within_crz,Within the zone,87,Financial District North,Manhattan,1.81,1855840
+within_crz,Within the zone,68,East Chelsea,Manhattan,1.76,4115708
+within_crz,Within the zone,209,Seaport,Manhattan,1.57,622919
+within_crz,Within the zone,12,Battery Park,Manhattan,1.45,52251
+within_crz,Within the zone,45,Chinatown,Manhattan,1.37,707968
+within_crz,Within the zone,148,Lower East Side,Manhattan,1.32,2917827
+within_crz,Within the zone,158,Meatpacking/West Village West,Manhattan,1.22,2310973
+within_crz,Within the zone,231,TriBeCa/Civic Center,Manhattan,1.11,3791695
+within_crz,Within the zone,90,Flatiron,Manhattan,0.68,2680221
+within_crz,Within the zone,113,Greenwich Village North,Manhattan,0.65,2397487
+within_crz,Within the zone,144,Little Italy/NoLiTa,Manhattan,0.57,2458205
+within_crz,Within the zone,125,Hudson Sq,Manhattan,0.51,1254047
+within_crz,Within the zone,100,Garment District,Manhattan,0.42,1866884
+within_crz,Within the zone,79,East Village,Manhattan,0.35,4536950
+within_crz,Within the zone,234,Union Sq,Manhattan,0.29,4364663
+within_crz,Within the zone,48,Clinton East,Manhattan,0.26,3045908
+within_crz,Within the zone,164,Midtown South,Manhattan,0.16,3452741
+within_crz,Within the zone,170,Murray Hill,Manhattan,0.06,3527867
+within_crz,Within the zone,186,Penn Station/Madison Sq West,Manhattan,0.05,3308199
+within_crz,Within the zone,249,West Village,Manhattan,-0.14,3843426
+within_crz,Within the zone,137,Kips Bay,Manhattan,-0.25,1791497
+within_crz,Within the zone,211,SoHo,Manhattan,-0.53,2085125
+within_crz,Within the zone,114,Greenwich Village South,Manhattan,-0.55,2458960
+within_crz,Within the zone,230,Times Sq/Theatre District,Manhattan,-0.81,3923568
+within_crz,Within the zone,161,Midtown Center,Manhattan,-0.83,4612707
+within_crz,Within the zone,163,Midtown North,Manhattan,-0.99,2796626
+within_crz,Within the zone,162,Midtown East,Manhattan,-1.12,3074404
+within_crz,Within the zone,107,Gramercy,Manhattan,-1.16,2949142
+within_crz,Within the zone,229,Sutton Place/Turtle Bay North,Manhattan,-1.73,1754668
+crz_inbound,Into the zone,190,Prospect Park,Brooklyn,10.29,19242
+crz_inbound,Into the zone,34,Brooklyn Navy Yard,Brooklyn,7.98,87091
+crz_inbound,Into the zone,212,Soundview/Bruckner,Bronx,6.66,38605
+crz_inbound,Into the zone,192,Queensboro Hill,Queens,6.58,18717
+crz_inbound,Into the zone,175,Oakland Gardens,Queens,6.15,10698
+crz_inbound,Into the zone,52,Cobble Hill,Brooklyn,5.89,129858
+crz_inbound,Into the zone,146,Long Island City/Queens Plaza,Queens,5.89,192042
+crz_inbound,Into the zone,228,Sunset Park West,Brooklyn,5.86,176302
+crz_inbound,Into the zone,71,East Flatbush/Farragut,Brooklyn,5.82,44872
+crz_inbound,Into the zone,97,Fort Greene,Brooklyn,5.71,454754
+crz_inbound,Into the zone,183,Pelham Bay,Bronx,5.68,18218
+crz_inbound,Into the zone,226,Sunnyside,Queens,5.62,296586
+crz_inbound,Into the zone,54,Columbia Street,Brooklyn,5.35,54168
+crz_inbound,Into the zone,122,Hollis,Queens,5.31,7026
+crz_inbound,Into the zone,56,Corona,Queens,5.26,61514
+crz_inbound,Into the zone,256,Williamsburg (South Side),Brooklyn,5.17,771176
+crz_inbound,Into the zone,60,Crotona Park East,Bronx,5.14,30094
+crz_inbound,Into the zone,7,Astoria,Queens,5.1,381431
+crz_inbound,Into the zone,85,Erasmus,Brooklyn,5.06,52975
+crz_inbound,Into the zone,72,East Flatbush/Remsen Village,Brooklyn,5.06,35212
+crz_inbound,Into the zone,73,East Flushing,Queens,4.99,12732
+crz_inbound,Into the zone,82,Elmhurst,Queens,4.97,119833
+crz_inbound,Into the zone,188,Prospect-Lefferts Gardens,Brooklyn,4.9,146845
+crz_inbound,Into the zone,213,Soundview/Castle Hill,Bronx,4.83,57780
+crz_inbound,Into the zone,208,Schuylerville/Edgewater Park,Bronx,4.78,45696
+crz_inbound,Into the zone,65,Downtown Brooklyn/MetroTech,Brooklyn,4.77,450599
+crz_inbound,Into the zone,89,Flatbush/Ditmas Park,Brooklyn,4.75,171019
+crz_inbound,Into the zone,67,Dyker Heights,Brooklyn,4.7,53003
+crz_inbound,Into the zone,157,Maspeth,Queens,4.7,132900
+crz_inbound,Into the zone,81,Eastchester,Bronx,4.69,20059
+crz_inbound,Into the zone,15,Bay Terrace/Fort Totten,Queens,4.66,11845
+crz_inbound,Into the zone,134,Kew Gardens,Queens,4.62,25308
+crz_inbound,Into the zone,49,Clinton Hill,Brooklyn,4.54,370182
+crz_inbound,Into the zone,196,Rego Park,Queens,4.51,58409
+crz_inbound,Into the zone,153,Marble Hill,Manhattan,4.45,11456
+crz_inbound,Into the zone,133,Kensington,Brooklyn,4.42,53528
+crz_inbound,Into the zone,185,Pelham Parkway,Bronx,4.42,40534
+crz_inbound,Into the zone,202,Roosevelt Island,Manhattan,4.42,49756
+crz_inbound,Into the zone,227,Sunset Park East,Brooklyn,4.36,53592
+crz_inbound,Into the zone,51,Co-Op City,Bronx,4.32,30848
+crz_inbound,Into the zone,11,Bath Beach,Brooklyn,4.31,18328
+crz_inbound,Into the zone,40,Carroll Gardens,Brooklyn,4.28,183674
+crz_inbound,Into the zone,66,DUMBO/Vinegar Hill,Brooklyn,4.27,550276
+crz_inbound,Into the zone,181,Park Slope,Brooklyn,4.27,441875
+crz_inbound,Into the zone,26,Borough Park,Brooklyn,4.27,45081
+crz_inbound,Into the zone,250,Westchester Village/Unionport,Bronx,4.26,30041
+crz_inbound,Into the zone,25,Boerum Hill,Brooklyn,4.26,387903
+crz_inbound,Into the zone,98,Fresh Meadows,Queens,4.23,10065
+crz_inbound,Into the zone,121,Hillcrest/Pomonok,Queens,4.23,28926
+crz_inbound,Into the zone,195,Red Hook,Brooklyn,4.22,146247
+crz_inbound,Into the zone,255,Williamsburg (North Side),Brooklyn,4.17,855328
+crz_inbound,Into the zone,135,Kew Gardens Hills,Queens,4.14,25648
+crz_inbound,Into the zone,174,Norwood,Bronx,4.14,43920
+crz_inbound,Into the zone,260,Woodside,Queens,4.13,122993
+crz_inbound,Into the zone,178,Ocean Parkway South,Brooklyn,4.03,16360
+crz_inbound,Into the zone,91,Flatlands,Brooklyn,4.02,38381
+crz_inbound,Into the zone,248,West Farms/Bronx River,Bronx,4.02,37430
+crz_inbound,Into the zone,55,Coney Island,Brooklyn,3.97,39626
+crz_inbound,Into the zone,160,Middle Village,Queens,3.96,55422
+crz_inbound,Into the zone,189,Prospect Heights,Brooklyn,3.95,170057
+crz_inbound,Into the zone,21,Bensonhurst East,Brooklyn,3.95,35728
+crz_inbound,Into the zone,62,Crown Heights South,Brooklyn,3.92,78045
+crz_inbound,Into the zone,165,Midwood,Brooklyn,3.86,41863
+crz_inbound,Into the zone,6,Arrochar/Fort Wadsworth,Staten Island,3.74,8367
+crz_inbound,Into the zone,173,North Corona,Queens,3.7,30350
+crz_inbound,Into the zone,22,Bensonhurst West,Brooklyn,3.63,55539
+crz_inbound,Into the zone,214,South Beach/Dongan Hills,Staten Island,3.62,8612
+crz_inbound,Into the zone,179,Old Astoria,Queens,3.54,152760
+crz_inbound,Into the zone,16,Bayside,Queens,3.53,22806
+crz_inbound,Into the zone,200,Riverdale/North Riverdale/Fieldston,Bronx,3.53,74444
+crz_inbound,Into the zone,3,Allerton/Pelham Gardens,Bronx,3.53,18449
+crz_inbound,Into the zone,259,Woodlawn/Wakefield,Bronx,3.5,30130
+crz_inbound,Into the zone,257,Windsor Terrace,Brooklyn,3.47,73764
+crz_inbound,Into the zone,9,Auburndale,Queens,3.42,11365
+crz_inbound,Into the zone,102,Glendale,Queens,3.41,33568
+crz_inbound,Into the zone,235,University Heights/Morris Heights,Bronx,3.39,77601
+crz_inbound,Into the zone,254,Williamsbridge/Olinville,Bronx,3.39,39576
+crz_inbound,Into the zone,147,Longwood,Bronx,3.37,35287
+crz_inbound,Into the zone,145,Long Island City/Hunters Point,Queens,3.34,712190
+crz_inbound,Into the zone,123,Homecrest,Brooklyn,3.34,33807
+crz_inbound,Into the zone,14,Bay Ridge,Brooklyn,3.33,155996
+crz_inbound,Into the zone,39,Canarsie,Brooklyn,3.3,38479
+crz_inbound,Into the zone,33,Brooklyn Heights,Brooklyn,3.27,565135
+crz_inbound,Into the zone,61,Crown Heights North,Brooklyn,3.25,303469
+crz_inbound,Into the zone,37,Bushwick South,Brooklyn,3.24,426073
+crz_inbound,Into the zone,32,Bronxdale,Bronx,3.24,28869
+crz_inbound,Into the zone,210,Sheepshead Bay,Brooklyn,3.22,26264
+crz_inbound,Into the zone,127,Inwood,Manhattan,3.18,115977
+crz_inbound,Into the zone,17,Bedford,Brooklyn,3.16,289863
+crz_inbound,Into the zone,29,Brighton Beach,Brooklyn,3.13,22336
+crz_inbound,Into the zone,244,Washington Heights South,Manhattan,3.12,322148
+crz_inbound,Into the zone,243,Washington Heights North,Manhattan,3.08,233363
+crz_inbound,Into the zone,83,Elmhurst/Maspeth,Queens,3.08,66810
+crz_inbound,Into the zone,77,East New York/Pennsylvania Avenue,Brooklyn,3.07,21211
+crz_inbound,Into the zone,28,Briarwood/Jamaica Hills,Queens,3.03,31898
+crz_inbound,Into the zone,149,Madison,Brooklyn,3.0,22268
+crz_inbound,Into the zone,78,East Tremont,Bronx,2.99,53983
+crz_inbound,Into the zone,95,Forest Hills,Queens,2.94,149454
+crz_inbound,Into the zone,129,Jackson Heights,Queens,2.89,153955
+crz_inbound,Into the zone,136,Kingsbridge Heights,Bronx,2.87,39352
+crz_inbound,Into the zone,119,Highbridge,Bronx,2.84,75163
+crz_inbound,Into the zone,128,Inwood Hill Park,Manhattan,2.84,10428
+crz_inbound,Into the zone,221,Stapleton,Staten Island,2.82,11634
+crz_inbound,Into the zone,169,Mount Hope,Bronx,2.8,60655
+crz_inbound,Into the zone,64,Douglaston,Queens,2.71,9759
+crz_inbound,Into the zone,155,Marine Park/Mill Basin,Brooklyn,2.7,22097
+crz_inbound,Into the zone,47,Claremont/Bathgate,Bronx,2.66,36185
+crz_inbound,Into the zone,220,Spuyten Duyvil/Kingsbridge,Bronx,2.63,77517
+crz_inbound,Into the zone,191,Queens Village,Queens,2.61,16228
+crz_inbound,Into the zone,108,Gravesend,Brooklyn,2.6,16145
+crz_inbound,Into the zone,193,Queensbridge/Ravenswood,Queens,2.54,91126
+crz_inbound,Into the zone,182,Parkchester,Bronx,2.51,41317
+crz_inbound,Into the zone,171,Murray Hill-Queens,Queens,2.5,25504
+crz_inbound,Into the zone,198,Ridgewood,Queens,2.48,181132
+crz_inbound,Into the zone,35,Brownsville,Brooklyn,2.46,43775
+crz_inbound,Into the zone,242,Van Nest/Morris Park,Bronx,2.46,33813
+crz_inbound,Into the zone,150,Manhattan Beach,Brooklyn,2.45,11037
+crz_inbound,Into the zone,168,Mott Haven/Port Morris,Bronx,2.45,174351
+crz_inbound,Into the zone,18,Bedford Park,Bronx,2.39,48327
+crz_inbound,Into the zone,241,Van Cortlandt Village,Bronx,2.37,57955
+crz_inbound,Into the zone,23,Bloomfield/Emerson Hill,Staten Island,2.35,12382
+crz_inbound,Into the zone,258,Woodhaven,Queens,2.32,35883
+crz_inbound,Into the zone,94,Fordham South,Bronx,2.31,24960
+crz_inbound,Into the zone,225,Stuyvesant Heights,Brooklyn,2.26,259151
+crz_inbound,Into the zone,252,Whitestone,Queens,2.2,17887
+crz_inbound,Into the zone,116,Hamilton Heights,Manhattan,2.14,203703
+crz_inbound,Into the zone,20,Belmont,Bronx,2.11,45308
+crz_inbound,Into the zone,42,Central Harlem North,Manhattan,2.1,325719
+crz_inbound,Into the zone,69,East Concourse/Concourse Village,Bronx,2.06,88408
+crz_inbound,Into the zone,217,South Williamsburg,Brooklyn,2.02,41694
+crz_inbound,Into the zone,167,Morrisania/Melrose,Bronx,1.92,56182
+crz_inbound,Into the zone,118,Heartland Village/Todt Hill,Staten Island,1.91,13146
+crz_inbound,Into the zone,247,West Concourse,Bronx,1.89,111668
+crz_inbound,Into the zone,126,Hunts Point,Bronx,1.74,39180
+crz_inbound,Into the zone,166,Morningside Heights,Manhattan,1.74,406053
+crz_inbound,Into the zone,131,Jamaica Estates,Queens,1.63,16790
+crz_inbound,Into the zone,53,College Point,Queens,1.58,22558
+crz_inbound,Into the zone,41,Central Harlem,Manhattan,1.56,361033
+crz_inbound,Into the zone,197,Richmond Hill,Queens,1.55,32624
+crz_inbound,Into the zone,36,Bushwick North,Brooklyn,1.42,264541
+crz_inbound,Into the zone,177,Ocean Hill,Brooklyn,1.39,53977
+crz_inbound,Into the zone,222,Starrett City,Brooklyn,1.38,7422
+crz_inbound,Into the zone,159,Melrose South,Bronx,1.37,74245
+crz_inbound,Into the zone,106,Gowanus,Brooklyn,1.34,99788
+crz_inbound,Into the zone,74,East Harlem North,Manhattan,1.28,362607
+crz_inbound,Into the zone,112,Greenpoint,Brooklyn,1.25,872460
+crz_inbound,Into the zone,19,Bellerose,Queens,1.19,6670
+crz_inbound,Into the zone,76,East New York,Brooklyn,1.19,57754
+crz_inbound,Into the zone,152,Manhattanville,Manhattan,1.16,114459
+crz_inbound,Into the zone,92,Flushing,Queens,1.03,116671
+crz_inbound,Into the zone,180,Ozone Park,Queens,0.99,13733
+crz_inbound,Into the zone,206,Saint George/New Brighton,Staten Island,0.8,10545
+crz_inbound,Into the zone,238,Upper West Side North,Manhattan,0.77,833095
+crz_inbound,Into the zone,223,Steinway,Queens,0.7,159283
+crz_inbound,Into the zone,124,Howard Beach,Queens,0.69,14183
+crz_inbound,Into the zone,24,Bloomingdale,Manhattan,0.68,158303
+crz_inbound,Into the zone,75,East Harlem South,Manhattan,0.59,547583
+crz_inbound,Into the zone,205,Saint Albans,Queens,0.35,17354
+crz_inbound,Into the zone,130,Jamaica,Queens,0.3,57408
+crz_inbound,Into the zone,216,South Ozone Park,Queens,0.24,40233
+crz_inbound,Into the zone,218,Springfield Gardens North,Queens,0.1,9309
+crz_inbound,Into the zone,63,Cypress Hills,Brooklyn,-0.07,32246
+crz_inbound,Into the zone,239,Upper West Side South,Manhattan,-0.07,1464401
+crz_inbound,Into the zone,151,Manhattan Valley,Manhattan,-0.12,360525
+crz_inbound,Into the zone,80,East Williamsburg,Brooklyn,-0.13,487031
+crz_inbound,Into the zone,117,Hammels/Arverne,Queens,-0.25,10124
+crz_inbound,Into the zone,10,Baisley Park,Queens,-0.27,27055
+crz_inbound,Into the zone,219,Springfield Gardens South,Queens,-0.45,8400
+crz_inbound,Into the zone,139,Laurelton,Queens,-0.67,7798
+crz_inbound,Into the zone,38,Cambria Heights,Queens,-1.04,10517
+crz_inbound,Into the zone,263,Yorkville West,Manhattan,-1.12,1128220
+crz_inbound,Into the zone,86,Far Rockaway,Queens,-1.18,8624
+crz_inbound,Into the zone,236,Upper East Side North,Manhattan,-1.37,1929619
+crz_inbound,Into the zone,215,South Jamaica,Queens,-1.41,12998
+crz_inbound,Into the zone,262,Yorkville East,Manhattan,-2.49,884566
+crz_inbound,Into the zone,70,East Elmhurst,Queens,-3.71,161063
+crz_outbound,Out of the zone,224,Stuy Town/Peter Cooper Village,Manhattan,3.88,169068
+crz_outbound,Out of the zone,144,Little Italy/NoLiTa,Manhattan,3.44,918115
+crz_outbound,Out of the zone,170,Murray Hill,Manhattan,3.34,1199378
+crz_outbound,Out of the zone,233,UN/Turtle Bay South,Manhattan,3.34,629098
+crz_outbound,Out of the zone,232,Two Bridges/Seward Park,Manhattan,2.93,685787
+crz_outbound,Out of the zone,137,Kips Bay,Manhattan,2.81,915758
+crz_outbound,Out of the zone,100,Garment District,Manhattan,2.79,747279
+crz_outbound,Out of the zone,4,Alphabet City,Manhattan,2.59,359342
+crz_outbound,Out of the zone,164,Midtown South,Manhattan,2.29,1225095
+crz_outbound,Out of the zone,68,East Chelsea,Manhattan,2.22,1266939
+crz_outbound,Out of the zone,114,Greenwich Village South,Manhattan,2.2,792989
+crz_outbound,Out of the zone,246,West Chelsea/Hudson Yards,Manhattan,2.18,1034245
+crz_outbound,Out of the zone,148,Lower East Side,Manhattan,2.01,1812722
+crz_outbound,Out of the zone,211,SoHo,Manhattan,2.0,577312
+crz_outbound,Out of the zone,90,Flatiron,Manhattan,1.82,674631
+crz_outbound,Out of the zone,113,Greenwich Village North,Manhattan,1.82,656305
+crz_outbound,Out of the zone,125,Hudson Sq,Manhattan,1.75,343270
+crz_outbound,Out of the zone,50,Clinton West,Manhattan,1.63,677375
+crz_outbound,Out of the zone,48,Clinton East,Manhattan,1.55,1485623
+crz_outbound,Out of the zone,45,Chinatown,Manhattan,1.54,445617
+crz_outbound,Out of the zone,186,Penn Station/Madison Sq West,Manhattan,1.53,951622
+crz_outbound,Out of the zone,234,Union Sq,Manhattan,1.35,1229400
+crz_outbound,Out of the zone,229,Sutton Place/Turtle Bay North,Manhattan,1.32,949661
+crz_outbound,Out of the zone,79,East Village,Manhattan,1.27,1823213
+crz_outbound,Out of the zone,13,Battery Park City,Manhattan,1.04,385207
+crz_outbound,Out of the zone,249,West Village,Manhattan,0.99,990856
+crz_outbound,Out of the zone,158,Meatpacking/West Village West,Manhattan,0.84,489473
+crz_outbound,Out of the zone,107,Gramercy,Manhattan,0.8,916885
+crz_outbound,Out of the zone,162,Midtown East,Manhattan,0.71,1344638
+crz_outbound,Out of the zone,231,TriBeCa/Civic Center,Manhattan,0.7,1185861
+crz_outbound,Out of the zone,88,Financial District South,Manhattan,0.6,364648
+crz_outbound,Out of the zone,230,Times Sq/Theatre District,Manhattan,0.41,1555459
+crz_outbound,Out of the zone,261,World Trade Center,Manhattan,0.4,431100
+crz_outbound,Out of the zone,209,Seaport,Manhattan,0.31,313519
+crz_outbound,Out of the zone,161,Midtown Center,Manhattan,0.3,1793953
+crz_outbound,Out of the zone,87,Financial District North,Manhattan,0.29,771553
+crz_outbound,Out of the zone,163,Midtown North,Manhattan,-0.51,1260741

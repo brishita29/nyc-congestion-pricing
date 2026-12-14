@@ -1,0 +1,5 @@
+# Extra packages to run the pipeline on Snowflake or Databricks (DBT_TARGET=snowflake|databricks)
+dbt-snowflake>=1.10
+snowflake-connector-python>=3.12
+dbt-databricks>=1.10
+databricks-sql-connector>=4.0

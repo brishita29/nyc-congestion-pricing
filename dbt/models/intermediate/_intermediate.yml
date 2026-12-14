@@ -1,0 +1,30 @@
+version: 2
+
+models:
+  - name: int_trips
+    description: >
+      Both services' trips in one schema with data-quality flags (view; never materialized,
+      it is ~1B rows). is_valid combines every flag.
+  - name: int_zone_cbd_fee_incidence
+    description: Share of same-zone yellow trips charged the CBD fee in the first six months after launch, per zone.
+    columns:
+      - name: zone_id
+        data_tests: [unique, not_null]
+      - name: cbd_fee_share
+        data_tests:
+          - not_null
+          - value_between: {arguments: {min_value: 0, max_value: 1}}
+  - name: int_trip_agg_hourly
+    description: The one full scan of raw trips, aggregated to date x hour x service x provider x pickup zone x drop-off class.
+    data_tests:
+      - unique_combination:
+          arguments:
+            combination_of_columns: [pickup_date, pickup_hour, source_month, service, provider, pu_zone_id, do_crz_status, is_valid, is_peak_toll_period]
+    columns:
+      - name: trips
+        data_tests:
+          - not_null
+          - value_between: {arguments: {min_value: 1, max_value: 1000000}}
+      - name: service
+        data_tests:
+          - accepted_values: {arguments: {values: ['yellow', 'fhvhv']}}

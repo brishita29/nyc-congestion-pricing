@@ -1,0 +1,40 @@
+# --- Raw and warehouse data (TLC Parquet is ~24 GB; re-download with `make download`) ---
+data/
+*.parquet
+*.duckdb
+*.duckdb.wal
+reports/cache/
+
+# --- dbt build artifacts ---
+dbt/target/
+dbt/target_*/
+dbt/logs/
+dbt/dbt_packages/
+dbt/.user.yml
+logs/
+
+# --- Secrets and local config (credentials come from env vars only) ---
+.env
+.env.*
+!.env.example
+*.pem
+*.p8
+*.key
+.databrickscfg
+.snowflake/
+airflow/airflow.cfg
+airflow/airflow.db
+airflow/logs/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+*.egg-info/
+
+# --- OS / editor ---
+.DS_Store
+.idea/
+.vscode/

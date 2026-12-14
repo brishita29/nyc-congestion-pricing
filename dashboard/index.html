@@ -1,0 +1,497 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+  .cp { display: flex; flex-direction: column; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+  .cp-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+  .cp-lede { font-size: var(--cds-font-size-heading); line-height: 1.45; margin: var(--cds-gap-sm) 0 0; max-width: 62rem; }
+  .cp-sub { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; }
+  .cp-tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--cds-gap-md); }
+  .cp-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+  .cp-card h2 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+  .cp-card .cp-note { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); margin: var(--cds-gap-xs) 0 0; line-height: 1.4; }
+  .cp-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; margin: var(--cds-gap-xs) 0 0; }
+  .cp-ci { color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .cp-good { color: var(--color-ok); } .cp-bad { color: var(--color-bad); } .cp-flat { color: var(--color-fg-muted); }
+  .cp-row2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: var(--cds-gap-md); }
+  .cp-head { display: flex; justify-content: space-between; align-items: baseline; gap: var(--cds-gap-sm); flex-wrap: wrap; }
+  .cp-chart { position: relative; min-height: 280px; }
+  .cp-map { position: relative; min-height: 360px; }
+  .cp-chart svg, .cp-map svg { display: block; width: 100%; overflow: visible; }
+  .cp-chart .tick text, .cp-map .tick text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+  .cp-chart .domain, .cp-chart .tick line { stroke: var(--cds-chart-axis); }
+  .cp-chart .grid line { stroke: var(--cds-chart-grid); }
+  .cp-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-sm) var(--cds-pad-md); font-size: var(--cds-font-size-caption); line-height: 1.4; white-space: nowrap; z-index: 5; font-variant-numeric: tabular-nums; }
+  .cp-tip b { font-weight: var(--cds-font-weight-medium); }
+  .cp-legend { display: flex; gap: var(--cds-gap-md); flex-wrap: wrap; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-top: var(--cds-gap-xs); }
+  .cp-legend span { display: inline-flex; align-items: center; gap: 6px; }
+  .cp-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+  .cp-tablewrap { overflow-x: auto; }
+  .cp-table { width: 100%; border-collapse: collapse; font-size: var(--cds-font-size-caption); font-variant-numeric: tabular-nums; }
+  .cp-table th, .cp-table td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--color-border-line); }
+  .cp-table th:first-child, .cp-table td:first-child, .cp-table th:nth-child(2), .cp-table td:nth-child(2) { text-align: left; }
+  .cp-table th { color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+  .cp-seg { display: inline-flex; border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); overflow: hidden; }
+  .cp-seg button { font: inherit; font-size: var(--cds-font-size-caption); background: transparent; color: var(--color-fg-muted); border: 0; padding: 4px 10px; cursor: pointer; }
+  .cp-seg button[aria-pressed="true"] { background: var(--color-bg); color: var(--color-fg); font-weight: var(--cds-font-weight-medium); }
+  .cp-details summary { cursor: pointer; font-weight: var(--cds-font-weight-medium); }
+  .cp-details p, .cp-details li { font-size: var(--cds-font-size-caption); line-height: 1.5; color: var(--color-fg-muted); }
+</style>
+
+<div class="cp">
+  <header id="top">
+    <h1 class="cp-title">Did NYC congestion pricing work?</h1>
+    <p class="cp-lede">Trips <i>into</i> Manhattan's toll zone got <b data-draw="lede-in" data-source="effects" data-field="effect_pct" data-where="flow=crz_inbound&amp;outcome=log_speed" class="dash-skeleton">—</b> faster than they would have without the toll, but the gain shrank in 2026. Trips that start and end <i>inside</i> the zone show no change that holds up to checks (<span data-draw="lede-within" data-source="effects" data-field="effect_pct" data-where="flow=within_crz&amp;outcome=log_speed" class="dash-skeleton">—</span>, interval crosses zero).</p>
+    <p class="cp-sub">Causal effects of the toll that began 5 Jan 2025, estimated from <span data-draw="sub-trips" data-source="summary" data-field="valid_trips" data-row="0" class="dash-skeleton">—</span> NYC yellow-taxi and Uber/Lyft trips, <span data-draw="sub-from" data-source="summary" data-field="first_month" data-row="0">—</span> to <span data-draw="sub-to" data-source="summary" data-field="last_month" data-row="0">—</span>. Each effect compares zone trips with trips wholly outside the zone, after removing each group's own seasonality and pre-2025 trend. Ranges are 95% intervals.</p>
+  </header>
+
+  <section class="cp-tiles" id="headline">
+    <div class="cp-card" id="tile-speed-in" data-embeddable>
+      <h2>Speed, trips into the zone</h2>
+      <div class="cp-big" data-draw="t-speed-in" data-source="effects" data-field="effect_pct" data-where="flow=crz_inbound&amp;outcome=log_speed">—</div>
+      <div class="cp-ci" data-draw="t-speed-in-ci">—</div>
+      <p class="cp-note">vs. no-toll counterfactual, Jan 2025 to Oct 2026</p>
+    </div>
+    <div class="cp-card" id="tile-speed-within" data-embeddable>
+      <h2>Speed, trips within the zone</h2>
+      <div class="cp-big" data-draw="t-speed-within" data-source="effects" data-field="effect_pct" data-where="flow=within_crz&amp;outcome=log_speed">—</div>
+      <div class="cp-ci" data-draw="t-speed-within-ci">—</div>
+      <p class="cp-note">Not significant; fails its placebo test</p>
+    </div>
+    <div class="cp-card" id="tile-trips-in" data-embeddable>
+      <h2>Trips into the zone</h2>
+      <div class="cp-big" data-draw="t-trips-in" data-source="effects" data-field="effect_pct" data-where="flow=crz_inbound&amp;outcome=log_trips">—</div>
+      <div class="cp-ci" data-draw="t-trips-in-ci">—</div>
+      <p class="cp-note">Taxi and Uber/Lyft rides entering the zone</p>
+    </div>
+    <div class="cp-card" id="tile-driver" data-embeddable>
+      <h2>Driver earnings per hour on trip</h2>
+      <div class="cp-big" data-draw="t-driver" data-source="effects" data-field="effect_pct" data-where="flow=crz_inbound&amp;outcome=log_driver_per_hour">—</div>
+      <div class="cp-ci" data-draw="t-driver-ci">—</div>
+      <p class="cp-note">Trips into the zone; excludes time spent waiting for a ride</p>
+    </div>
+  </section>
+
+  <section class="cp-card" id="monthly" data-embeddable>
+    <div class="cp-head">
+      <h2>The effect was largest in the first months and faded</h2>
+      <div class="cp-seg" role="group" aria-label="Trip type">
+        <button type="button" data-flow="crz_inbound" aria-pressed="true">Into the zone</button>
+        <button type="button" data-flow="within_crz" aria-pressed="false">Within</button>
+        <button type="button" data-flow="crz_outbound" aria-pressed="false">Out of the zone</button>
+      </div>
+    </div>
+    <p class="cp-note">Monthly speed vs. the no-toll counterfactual. Before 2025 the line shows how closely the model tracks reality when there was no toll; it should sit near zero.</p>
+    <div class="cp-chart" data-draw="monthly-chart" data-source="monthly_effects"></div>
+    <div class="cp-legend"><span><i class="cp-sw" style="background: var(--cds-chart-muted)"></i>Before the toll (model fit)</span><span><i class="cp-sw cp-sw-main"></i>Effect after the toll, with 95% interval</span></div>
+  </section>
+
+  <section class="cp-row2">
+    <div class="cp-card" id="map" data-embeddable>
+      <h2>Where trips sped up</h2>
+      <p class="cp-note">Inside the zone (outlined): within-zone trips picked up there. Outside: trips from that zone into the toll zone. Zone-level numbers are noisy; read the pattern, not single zones.</p>
+      <div class="cp-map" data-draw="zone-map" data-source="zone_map"></div>
+      <div class="cp-legend" data-draw="map-legend"></div>
+    </div>
+    <div class="cp-card" id="borough" data-embeddable>
+      <h2>Trips crossing a bridge or tunnel gained most</h2>
+      <p class="cp-note">Speed effect on trips into the zone, by the borough they start in.</p>
+      <div class="cp-chart" data-draw="borough-chart" data-source="borough_effects" style="min-height: 220px"></div>
+    </div>
+  </section>
+
+  <section class="cp-card" id="hours" data-embeddable>
+    <div class="cp-head">
+      <h2>Gains are spread across the day, not concentrated in tolled hours</h2>
+      <div class="cp-seg" role="group" aria-label="Day type">
+        <button type="button" data-day="weekday" aria-pressed="true">Weekdays</button>
+        <button type="button" data-day="weekend" aria-pressed="false">Weekends</button>
+      </div>
+    </div>
+    <p class="cp-note">Speed effect by pickup hour, Uber/Lyft trips (yellow taxis have too few comparison trips outside the zone to split by hour). Shaded hours carry the $9 peak toll.</p>
+    <div class="cp-chart" data-draw="hour-chart" data-source="hour_effects"></div>
+    <div class="cp-legend"><span><i class="cp-sw cp-sw-in"></i>Trips into the zone</span><span><i class="cp-sw cp-sw-within"></i>Trips within the zone</span></div>
+  </section>
+
+  <section class="cp-row2">
+    <div class="cp-card" id="robustness" data-embeddable>
+      <div class="cp-head">
+        <h2>Does it hold up?</h2>
+        <div class="cp-seg" role="group" aria-label="Trip type for robustness">
+          <button type="button" data-rflow="crz_inbound" aria-pressed="true">Into the zone</button>
+          <button type="button" data-rflow="within_crz" aria-pressed="false">Within</button>
+        </div>
+      </div>
+      <p class="cp-note">The same effect under other models. Placebos pretend the toll began in July 2024 and should show nothing.</p>
+      <div class="cp-chart" data-draw="rob-chart" data-source="robustness"></div>
+    </div>
+    <div class="cp-card" id="synthetic" data-embeddable>
+      <div class="cp-head">
+        <h2>Synthetic control check</h2>
+        <div class="cp-seg" role="group" aria-label="Trip type for synthetic control">
+          <button type="button" data-sflow="crz_inbound" aria-pressed="true">Into the zone</button>
+          <button type="button" data-sflow="within_crz" aria-pressed="false">Within</button>
+        </div>
+      </div>
+      <p class="cp-note">Weekly average speed vs. a weighted blend of outside zones that tracked it in 2023-24. Effect <b data-draw="synth-pct">—</b>, placebo p-value <b data-draw="synth-p">—</b>.</p>
+      <div class="cp-chart" data-draw="synth-chart" data-source="synthetic_control"></div>
+      <div class="cp-legend"><span><i class="cp-sw cp-sw-main"></i>Actual</span><span><i class="cp-sw" style="background: var(--cds-chart-muted)"></i>Synthetic (no toll)</span></div>
+    </div>
+  </section>
+
+  <section class="cp-card" id="all-effects" data-embeddable>
+    <h2>Every outcome, every trip type</h2>
+    <p class="cp-note">Effect of the toll in percent, with 95% interval. "2025" and "2026" split the effect by year (2026 runs to October).</p>
+    <div class="cp-tablewrap">
+      <table class="cp-table" data-source="effects" data-row-key="flow,outcome">
+        <thead><tr><th data-field="outcome_label">Outcome</th><th data-field="flow_label">Trips</th><th data-field="effect_pct">Effect %</th><th data-field="ci_low_pct">Low</th><th data-field="ci_high_pct">High</th><th data-field="effect_2025_pct">2025</th><th data-field="effect_2026_pct">2026</th></tr></thead>
+        <tbody data-draw="effects-table"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <details class="cp-details" id="method">
+    <summary>How this was measured</summary>
+    <ul>
+      <li>Data: NYC TLC trip records for yellow taxis and high-volume for-hire vehicles (Uber, Lyft), <span data-draw="m-raw" data-source="summary" data-field="raw_trips" data-row="0">—</span> raw trips; trips failing duration, distance, speed, fare or zone checks were dropped.</li>
+      <li>The toll zone is <span data-draw="m-zones" data-source="summary" data-field="crz_zones" data-row="0">—</span> TLC zones, found from the data: zones whose own trips carry the CBD congestion fee after launch. Six zones straddling 60th Street and the airports are left out.</li>
+      <li>Model: an imputation difference-in-differences. A model of zone-trip speeds relative to outside trips, with the zone's own seasonality and 2023-24 trend, is fit on pre-toll weeks and projected forward; the effect is the gap. Intervals come from resampling pickup zones.</li>
+      <li>Yellow-taxi trips outside the zone are concentrated in upper Manhattan, so the yellow comparison is weak; Uber/Lyft-only estimates are shown in the robustness chart.</li>
+      <li>Speed is trip miles over trip time, including stops. Driver earnings are pay plus tips (Uber/Lyft) or metered fare plus tips (taxi), per hour with a passenger aboard.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+  window.cpFmt = {
+    pct: (v) => (v == null || v === '' || isNaN(+v)) ? '—' : (+v > 0 ? '+' : '') + (+v).toFixed(1) + '%',
+    ci: (lo, hi) => `95% interval ${(+lo > 0 ? '+' : '') + (+lo).toFixed(1)}% to ${(+hi > 0 ? '+' : '') + (+hi).toFixed(1)}%`,
+    big: (v) => d3.format('.3~s')(+v).replace('G', 'B'),
+    month: (s) => { const [y, m] = s.split('-'); return d3.utcFormat('%b %Y')(new Date(Date.UTC(+y, +m - 1, 1))); },
+  };
+  window.cpState = { flow: 'crz_inbound', day: 'weekday', rflow: 'crz_inbound', sflow: 'crz_inbound' };
+  window.cpRow = (src, flow, outcome) => {
+    const d = dash.data(src);
+    if (d.status !== 'ok') return null;
+    return d.data.find((r) => r.flow === flow && r.outcome === outcome) || null;
+  };
+  window.cpTip = (host) => {
+    let tip = host.querySelector(':scope > .cp-tip');
+    if (!tip) { tip = document.createElement('div'); tip.className = 'cp-tip'; tip.hidden = true; host.appendChild(tip); }
+    return {
+      show(html, x, y) {
+        tip.replaceChildren();
+        html.forEach(([b, t]) => { const line = document.createElement('div'); if (b) { const e = document.createElement('b'); e.textContent = b; line.appendChild(e); line.append(' '); } line.append(t); tip.appendChild(line); });
+        tip.hidden = false;
+        const w = tip.offsetWidth, W = host.clientWidth;
+        tip.style.left = Math.max(0, Math.min(W - w, x + 12)) + 'px';
+        tip.style.top = Math.max(0, y - tip.offsetHeight - 8) + 'px';
+      },
+      hide() { tip.hidden = true; },
+    };
+  };
+</script>
+
+<script>
+  // Segmented controls: pick which trip type a chart shows.
+  const seg = (attr, key, draws) => {
+    document.querySelectorAll(`[data-${attr}]`).forEach((b) => {
+      b.addEventListener('click', () => {
+        cpState[key] = b.dataset[attr];
+        document.querySelectorAll(`[data-${attr}]`).forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+        draws.forEach((n) => dash.draw(n));
+      });
+    });
+  };
+  seg('flow', 'flow', ['monthly-chart']);
+  seg('day', 'day', ['hour-chart']);
+  seg('rflow', 'rflow', ['rob-chart']);
+  seg('sflow', 'sflow', ['synth-chart', 'synth-pct', 'synth-p']);
+  document.querySelectorAll('.cp-sw-main, .cp-sw-in').forEach((e) => { e.style.background = dash.colors[0]; });
+  document.querySelectorAll('.cp-sw-within').forEach((e) => { e.style.background = dash.colors[1]; });
+</script>
+
+<script>
+  // Headline numbers.
+  const pctDraw = (name, flow, outcome) => dash.draw(name, (el) => {
+    el.classList.remove('dash-skeleton');
+    const r = cpRow('effects', flow, outcome);
+    el.textContent = r ? cpFmt.pct(r.effect_pct) : '—';
+  });
+  const ciDraw = (name, flow, outcome) => dash.draw(name, (el) => {
+    const r = cpRow('effects', flow, outcome);
+    el.textContent = r ? cpFmt.ci(r.ci_low_pct, r.ci_high_pct) : '—';
+  });
+  pctDraw('lede-in', 'crz_inbound', 'log_speed');
+  pctDraw('lede-within', 'within_crz', 'log_speed');
+  pctDraw('t-speed-in', 'crz_inbound', 'log_speed'); ciDraw('t-speed-in-ci', 'crz_inbound', 'log_speed');
+  pctDraw('t-speed-within', 'within_crz', 'log_speed'); ciDraw('t-speed-within-ci', 'within_crz', 'log_speed');
+  pctDraw('t-trips-in', 'crz_inbound', 'log_trips'); ciDraw('t-trips-in-ci', 'crz_inbound', 'log_trips');
+  pctDraw('t-driver', 'crz_inbound', 'log_driver_per_hour'); ciDraw('t-driver-ci', 'crz_inbound', 'log_driver_per_hour');
+
+  const sumDraw = (name, field, fmt) => dash.draw(name, (el) => {
+    el.classList.remove('dash-skeleton');
+    const d = dash.data('summary');
+    el.textContent = d.status === 'ok' && d.data[0] ? fmt(d.data[0][field]) : '—';
+  });
+  sumDraw('sub-trips', 'valid_trips', cpFmt.big);
+  sumDraw('sub-from', 'first_month', cpFmt.month);
+  sumDraw('sub-to', 'last_month', cpFmt.month);
+  sumDraw('m-raw', 'raw_trips', cpFmt.big);
+  sumDraw('m-zones', 'crz_zones', (v) => String(v));
+</script>
+
+<script>
+  // Monthly effect line with interval band.
+  dash.draw('monthly-chart', (el) => {
+    const d = dash.data('monthly_effects');
+    el.replaceChildren();
+    if (d.status === 'error') { el.textContent = 'This chart could not load its data.'; return; }
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const rows = d.data.filter((r) => r.flow === cpState.flow).map((r) => ({
+      date: new Date(Date.UTC(+r.month.slice(0, 4), +r.month.slice(5, 7) - 1, 15)), month: r.month, period: r.period,
+      v: +r.effect_pct, lo: r.ci_low_pct === '' || r.ci_low_pct == null ? null : +r.ci_low_pct, hi: r.ci_high_pct === '' || r.ci_high_pct == null ? null : +r.ci_high_pct,
+    }));
+    const W = el.clientWidth, H = 280, m = { t: 12, r: 12, b: 26, l: 40 };
+    const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.date)).range([m.l, W - m.r]);
+    const ext = d3.extent(rows.flatMap((r) => [r.v, r.lo ?? r.v, r.hi ?? r.v]).concat([0]));
+    const y = d3.scaleLinear().domain(ext).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Monthly speed effect of the congestion toll, before and after launch');
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 90))).tickFormat(d3.utcFormat('%b %y')));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => v + '%')).call((g) => g.select('.domain').remove());
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-reference)');
+    const launch = x(new Date(Date.UTC(2025, 0, 5)));
+    svg.append('line').attr('x1', launch).attr('x2', launch).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
+    svg.append('text').attr('x', launch + 4).attr('y', m.t + 10).text('Toll starts').style('fill', 'var(--cds-text-secondary)').style('font-size', 'var(--cds-font-size-caption)');
+    const post = rows.filter((r) => r.period === 'post'), pre = rows.filter((r) => r.period === 'pre');
+    svg.append('path').datum(post).attr('d', d3.area().x((r) => x(r.date)).y0((r) => y(r.lo)).y1((r) => y(r.hi))).style('fill', dash.colors[0]).style('opacity', 0.18);
+    const line = d3.line().x((r) => x(r.date)).y((r) => y(r.v));
+    svg.append('path').datum(pre).attr('d', line).style('fill', 'none').style('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 2);
+    svg.append('path').datum(post).attr('d', line).style('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 2);
+    svg.selectAll('circle.p').data(rows).join('circle').attr('cx', (r) => x(r.date)).attr('cy', (r) => y(r.v)).attr('r', 3)
+      .style('fill', (r) => r.period === 'post' ? dash.colors[0] : 'var(--cds-chart-muted)');
+    const tip = cpTip(el);
+    const focus = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)').attr('visibility', 'hidden');
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev);
+        const i = d3.minIndex(rows, (r) => Math.abs(x(r.date) - px)), r = rows[i];
+        focus.attr('x1', x(r.date)).attr('x2', x(r.date)).attr('visibility', 'visible');
+        const lines = [[cpFmt.month(r.month), ''], [cpFmt.pct(r.v), r.period === 'post' ? 'vs. no toll' : 'model fit error (no toll yet)']];
+        if (r.lo != null) lines.push(['', cpFmt.ci(r.lo, r.hi)]);
+        tip.show(lines, x(r.date), y(r.v));
+      })
+      .on('pointerleave', () => { focus.attr('visibility', 'hidden'); tip.hide(); });
+  });
+</script>
+
+<script>
+  // Zone map: diverging fill, blue = faster, red = slower.
+  window.cpDiv = (v, maxAbs) => {
+    if (v == null || v === '' || isNaN(+v)) return 'var(--color-bg)';
+    const t = Math.min(1, Math.abs(+v) / maxAbs);
+    const pole = +v >= 0 ? '#2370cd' : '#d63e3f';
+    return `color-mix(in oklab, ${pole} ${Math.round(t * 100)}%, var(--cds-chart-muted) ${Math.round((1 - t) * 40)}%)`;
+  };
+  const MAP_MAX = 8;
+  dash.draw('zone-map', (el) => {
+    const d = dash.data('zone_map');
+    el.replaceChildren();
+    if (d.status === 'error') { el.textContent = 'The map could not load its data.'; return; }
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    // Manhattan, the Bronx, Brooklyn and Queens (Staten Island and Newark sit off to the left, unaffected).
+    const vb = [360, 0, 650, 890];
+    const W = el.clientWidth, H = Math.min(560, Math.round(W * vb[3] / vb[2]));
+    const svg = d3.select(el).append('svg').attr('viewBox', vb.join(' ')).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Map of NYC taxi zones coloured by the speed effect of the toll');
+    const tip = cpTip(el);
+    const rows = d.data;
+    svg.selectAll('path.z').data(rows).join('path').attr('d', (r) => r.path)
+      .style('fill', (r) => r.map_layer === 'Not analysed' ? 'var(--color-bg)' : cpDiv(r.effect_pct, MAP_MAX))
+      .style('stroke', (r) => r.crz_status === 'crz' ? 'var(--color-fg)' : 'var(--color-border-line)')
+      .attr('stroke-width', (r) => r.crz_status === 'crz' ? 1.4 : 0.6)
+      .on('pointermove', (ev, r) => {
+        const [px, py] = d3.pointer(ev, el);
+        const what = r.map_layer === 'Not analysed' ? [['', 'Not in the comparison']] : [[cpFmt.pct(r.effect_pct), r.map_layer.toLowerCase()]];
+        tip.show([[r.zone_name, `(${r.borough})`], ...what], px, py);
+      })
+      .on('pointerleave', () => tip.hide());
+  });
+  dash.draw('map-legend', (el) => {
+    el.replaceChildren();
+    [[-6, 'Slower'], [-2, ''], [2, ''], [6, 'Faster']].forEach(([v, label]) => {
+      const s = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'cp-sw'; sw.style.background = cpDiv(v, MAP_MAX);
+      s.append(sw, `${v > 0 ? '+' : ''}${v}%${label ? ' ' + label.toLowerCase() : ''}`); el.appendChild(s);
+    });
+    const s = document.createElement('span'); const sw = document.createElement('i'); sw.className = 'cp-sw'; sw.style.border = '1.5px solid var(--color-fg)';
+    s.append(sw, 'Toll zone'); el.appendChild(s);
+  });
+</script>
+
+<script>
+  // Horizontal bars: effect by origin borough.
+  dash.draw('borough-chart', (el) => {
+    const d = dash.data('borough_effects');
+    el.replaceChildren();
+    if (d.status === 'error') { el.textContent = 'This chart could not load its data.'; return; }
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const rows = d.data.map((r) => ({ b: r.borough, v: +r.effect_pct, n: +r.post_trips })).sort((a, b) => b.v - a.v);
+    const W = el.clientWidth, bh = 30, m = { t: 6, r: 56, b: 6, l: 104 }, H = m.t + m.b + bh * rows.length;
+    const x = d3.scaleLinear().domain([Math.min(0, d3.min(rows, (r) => r.v)), Math.max(1, d3.max(rows, (r) => r.v))]).range([m.l, W - m.r]);
+    const y = d3.scaleBand().domain(rows.map((r) => r.b)).range([m.t, H - m.b]).padding(0.3);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Speed effect on trips into the zone by origin borough');
+    const tip = cpTip(el);
+    svg.selectAll('rect').data(rows).join('rect').attr('x', (r) => Math.min(x(0), x(r.v))).attr('y', (r) => y(r.b))
+      .attr('width', (r) => Math.max(1, Math.abs(x(r.v) - x(0)))).attr('height', y.bandwidth()).attr('rx', 3).style('fill', dash.colors[0])
+      .on('pointermove', (ev, r) => { const [px, py] = d3.pointer(ev, el); tip.show([[r.b, ''], [cpFmt.pct(r.v), 'speed, trips into the zone'], ['', d3.format(',')(r.n) + ' trips since launch']], px, py); })
+      .on('pointerleave', () => tip.hide());
+    svg.selectAll('text.l').data(rows).join('text').attr('x', m.l - 8).attr('y', (r) => y(r.b) + y.bandwidth() / 2).attr('dy', '0.35em').attr('text-anchor', 'end')
+      .text((r) => r.b).style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)');
+    svg.selectAll('text.v').data(rows).join('text').attr('x', (r) => x(Math.max(0, r.v)) + 6).attr('y', (r) => y(r.b) + y.bandwidth() / 2).attr('dy', '0.35em')
+      .text((r) => cpFmt.pct(r.v)).style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)').style('font-variant-numeric', 'tabular-nums');
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)');
+  });
+</script>
+
+<script>
+  // Dot-and-whisker by hour.
+  dash.draw('hour-chart', (el) => {
+    const d = dash.data('hour_effects');
+    el.replaceChildren();
+    if (d.status === 'error') { el.textContent = 'This chart could not load its data.'; return; }
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const flows = [['crz_inbound', dash.colors[0], 'Into the zone', 3], ['within_crz', dash.colors[1], 'Within the zone', -3]];
+    const rows = d.data.filter((r) => r.day_type === cpState.day).map((r) => ({ f: r.flow, h: +r.hour, v: +r.effect_pct, lo: +r.ci_low_pct, hi: +r.ci_high_pct, mph: +r.pre_mph }));
+    const W = el.clientWidth, H = 280, m = { t: 12, r: 10, b: 30, l: 40 };
+    const x = d3.scaleBand().domain(d3.range(24)).range([m.l, W - m.r]).padding(0.15);
+    const y = d3.scaleLinear().domain(d3.extent(rows.flatMap((r) => [r.lo, r.hi]).concat([0]))).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img')
+      .attr('aria-label', 'Speed effect by pickup hour for trips into and within the zone');
+    const peak = cpState.day === 'weekday' ? [5, 20] : [9, 20];
+    svg.append('rect').attr('x', x(peak[0])).attr('width', x(peak[1]) + x.bandwidth() - x(peak[0])).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'var(--cds-chart-grid)').style('opacity', 0.6);
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(d3.range(0, 24, W < 500 ? 3 : 2)).tickFormat((h) => h === 0 ? '12a' : h < 12 ? h + 'a' : h === 12 ? '12p' : (h - 12) + 'p'));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => v + '%')).call((g) => g.select('.domain').remove());
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-reference)');
+    const tip = cpTip(el);
+    flows.forEach(([f, c, label, off]) => {
+      const rr = rows.filter((r) => r.f === f);
+      const cx = (r) => x(r.h) + x.bandwidth() / 2 + off;
+      svg.append('g').selectAll('line').data(rr).join('line').attr('x1', cx).attr('x2', cx).attr('y1', (r) => y(r.lo)).attr('y2', (r) => y(r.hi)).style('stroke', c).attr('stroke-width', 2);
+      svg.append('g').selectAll('circle').data(rr).join('circle').attr('cx', cx).attr('cy', (r) => y(r.v)).attr('r', 4).style('fill', c)
+        .style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    });
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev);
+        const h = Math.max(0, Math.min(23, Math.floor((px - m.l) / ((W - m.l - m.r) / 24))));
+        const a = rows.find((r) => r.f === 'crz_inbound' && r.h === h), b = rows.find((r) => r.f === 'within_crz' && r.h === h);
+        if (!a || !b) return;
+        tip.show([[`${String(h).padStart(2, '0')}:00`, cpState.day], [cpFmt.pct(a.v), `into the zone (${a.lo.toFixed(1)} to ${a.hi.toFixed(1)})`], [cpFmt.pct(b.v), `within the zone (${b.lo.toFixed(1)} to ${b.hi.toFixed(1)})`]], x(h), y(Math.max(a.v, b.v)));
+      })
+      .on('pointerleave', () => tip.hide());
+  });
+</script>
+
+<script>
+  // Robustness forest plot.
+  dash.draw('rob-chart', (el) => {
+    const d = dash.data('robustness');
+    el.replaceChildren();
+    if (d.status === 'error') { el.textContent = 'This chart could not load its data.'; return; }
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const rows = d.data.filter((r) => r.flow === cpState.rflow).map((r) => ({ s: r.spec, v: +r.effect_pct, lo: +r.ci_low_pct, hi: +r.ci_high_pct }));
+    const W = el.clientWidth, rh = 24, narrow = W < 520;
+    const m = { t: 6, r: 14, b: 26, l: narrow ? 8 : Math.min(300, W * 0.52) };
+    const H = m.t + m.b + rh * rows.length * (narrow ? 1.7 : 1);
+    const x = d3.scaleLinear().domain(d3.extent(rows.flatMap((r) => [r.lo, r.hi]).concat([0]))).nice().range([m.l, W - m.r]);
+    const y = d3.scaleBand().domain(rows.map((r) => r.s)).range([m.t, H - m.b]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Effect estimates under alternative specifications');
+    const col = (r) => r.s.startsWith('Primary') ? dash.colors[0] : /lacebo/.test(r.s) ? dash.colors[1] : 'var(--cds-chart-muted)';
+    const cy = (r) => y(r.s) + (narrow ? y.bandwidth() * 0.72 : y.bandwidth() / 2);
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(5).tickFormat((v) => v + '%'));
+    svg.append('line').attr('x1', x(0)).attr('x2', x(0)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)');
+    svg.selectAll('text.s').data(rows).join('text').attr('x', narrow ? m.l : m.l - 8).attr('y', (r) => narrow ? y(r.s) + 10 : cy(r)).attr('dy', '0.35em')
+      .attr('text-anchor', narrow ? 'start' : 'end').text((r) => r.s).style('fill', 'var(--color-fg)').style('font-size', 'var(--cds-font-size-caption)')
+      .style('font-weight', (r) => r.s.startsWith('Primary') ? 'var(--cds-font-weight-medium)' : null);
+    svg.selectAll('line.ci').data(rows).join('line').attr('x1', (r) => x(r.lo)).attr('x2', (r) => x(r.hi)).attr('y1', cy).attr('y2', cy).style('stroke', col).attr('stroke-width', 2);
+    svg.selectAll('circle').data(rows).join('circle').attr('cx', (r) => x(r.v)).attr('cy', cy).attr('r', 4.5).style('fill', col).style('stroke', 'var(--color-panel)').attr('stroke-width', 2);
+    const tip = cpTip(el);
+    svg.selectAll('rect.hit').data(rows).join('rect').attr('x', 0).attr('width', W).attr('y', (r) => y(r.s)).attr('height', y.bandwidth()).style('fill', 'transparent')
+      .on('pointermove', (ev, r) => { const [px, py] = d3.pointer(ev, el); tip.show([[r.s, ''], [cpFmt.pct(r.v), cpFmt.ci(r.lo, r.hi)]], px, py); })
+      .on('pointerleave', () => tip.hide());
+  });
+</script>
+
+<script>
+  // Synthetic control: actual vs synthetic weekly speed.
+  dash.calc('synth_summary', {
+    title: 'Synthetic control effect and placebo p-value',
+    description: 'Read from the summary file for the selected trip type.',
+    inputs: ['summary'],
+    fn: (summary) => summary.length ? [
+      { flow: 'crz_inbound', effect_pct: +summary[0].synth_inbound_pct, placebo_p: +summary[0].synth_inbound_p },
+      { flow: 'within_crz', effect_pct: +summary[0].synth_within_pct, placebo_p: +summary[0].synth_within_p },
+    ] : [],
+  });
+  const synthCell = (name, field, fmt) => dash.draw(name, (el) => {
+    const d = dash.data('synth_summary');
+    const r = d.status === 'ok' ? d.data.find((x) => x.flow === cpState.sflow) : null;
+    el.textContent = r ? fmt(r[field]) : '—';
+    el.dataset.source = 'synth_summary'; el.dataset.field = field; el.dataset.where = 'flow=' + cpState.sflow;
+  });
+  synthCell('synth-pct', 'effect_pct', cpFmt.pct);
+  synthCell('synth-p', 'placebo_p', (v) => (+v).toFixed(2));
+  dash.draw('synth-chart', (el) => {
+    const d = dash.data('synthetic_control');
+    el.replaceChildren();
+    if (d.status === 'error') { el.textContent = 'This chart could not load its data.'; return; }
+    if (d.status !== 'ok') { el.textContent = '—'; return; }
+    const rows = d.data.filter((r) => r.flow === cpState.sflow).map((r) => {
+      const [yy, mm, dd] = r.week_start.split('-').map(Number);
+      return { date: new Date(Date.UTC(yy, mm - 1, dd)), a: +r.actual_mph, s: +r.synthetic_mph };
+    });
+    const W = el.clientWidth, H = 280, m = { t: 12, r: 10, b: 26, l: 40 };
+    const x = d3.scaleUtc().domain(d3.extent(rows, (r) => r.date)).range([m.l, W - m.r]);
+    const y = d3.scaleLinear().domain(d3.extent(rows.flatMap((r) => [r.a, r.s]))).nice().range([H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('height', H).attr('role', 'img').attr('aria-label', 'Actual vs synthetic weekly average speed');
+    svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickSize(-(W - m.l - m.r)).tickFormat('')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor(W / 90))).tickFormat(d3.utcFormat('%b %y')));
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(5).tickFormat((v) => v + ' mph')).call((g) => g.select('.domain').remove());
+    const launch = x(new Date(Date.UTC(2025, 0, 5)));
+    svg.append('line').attr('x1', launch).attr('x2', launch).attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-reference)').attr('stroke-dasharray', '3 3');
+    svg.append('path').datum(rows).attr('d', d3.line().x((r) => x(r.date)).y((r) => y(r.s))).style('fill', 'none').style('stroke', 'var(--cds-chart-muted)').attr('stroke-width', 1.6);
+    svg.append('path').datum(rows).attr('d', d3.line().x((r) => x(r.date)).y((r) => y(r.a))).style('fill', 'none').style('stroke', dash.colors[0]).attr('stroke-width', 1.6);
+    const tip = cpTip(el);
+    const focus = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)').attr('visibility', 'hidden');
+    svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointermove', (ev) => {
+        const [px] = d3.pointer(ev);
+        const r = rows[d3.minIndex(rows, (q) => Math.abs(x(q.date) - px))];
+        focus.attr('x1', x(r.date)).attr('x2', x(r.date)).attr('visibility', 'visible');
+        tip.show([['Week of ' + d3.utcFormat('%d %b %Y')(r.date), ''], [r.a.toFixed(2) + ' mph', 'actual'], [r.s.toFixed(2) + ' mph', 'synthetic']], x(r.date), y(Math.max(r.a, r.s)));
+      })
+      .on('pointerleave', () => { focus.attr('visibility', 'hidden'); tip.hide(); });
+  });
+</script>
+
+<script>
+  // Full effects table.
+  dash.draw('effects-table', (tb) => {
+    const d = dash.data('effects');
+    tb.replaceChildren();
+    if (d.status === 'error') { const tr = tb.insertRow(); const td = tr.insertCell(); td.colSpan = 7; td.textContent = 'The table could not load its data.'; return; }
+    if (d.status !== 'ok') return;
+    const order = ['log_speed', 'log_trip_minutes', 'log_min_per_mile', 'log_trip_miles', 'log_trips', 'log_fare', 'log_fare_revenue', 'log_driver_per_hour'];
+    const rows = d.data.slice().sort((a, b) => order.indexOf(a.outcome) - order.indexOf(b.outcome) || a.flow.localeCompare(b.flow));
+    rows.forEach((r) => {
+      const tr = tb.insertRow();
+      tr.dataset.key = `${encodeURIComponent(r.flow)},${encodeURIComponent(r.outcome)}`;
+      const sig = +r.ci_low_pct > 0 || +r.ci_high_pct < 0;
+      [r.outcome_label, r.flow_label, cpFmt.pct(r.effect_pct), (+r.ci_low_pct).toFixed(1), (+r.ci_high_pct).toFixed(1), cpFmt.pct(r.effect_2025_pct), cpFmt.pct(r.effect_2026_pct)]
+        .forEach((v, i) => { const td = tr.insertCell(); td.textContent = v; if (i === 2) td.style.fontWeight = sig ? 'var(--cds-font-weight-medium)' : ''; if (i === 2 && !sig) td.style.color = 'var(--color-fg-muted)'; });
+    });
+  });
+</script>

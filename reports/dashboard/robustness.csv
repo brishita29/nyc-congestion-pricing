@@ -1,0 +1,27 @@
+flow,flow_label,spec,effect_pct,ci_low_pct,ci_high_pct,p_value
+within_crz,Within the zone,"Two-way FE DiD, no seasonality or trend (naive)",0.43,-0.03,0.9,0.068
+within_crz,Within the zone,Two-way FE DiD + CRZ seasonality,0.07,-0.4,0.54,0.772
+within_crz,Within the zone,"Same, unweighted",-2.98,-3.89,-2.05,0.0
+within_crz,Within the zone,"Primary: imputation DiD, CRZ seasonality + pre-trend",0.54,-0.86,1.28,0.204
+within_crz,Within the zone,Seasonality only (no pre-trend),-1.53,-2.53,-1.01,0.0
+within_crz,Within the zone,Controls exclude the 60th-110th St spillover ring,-1.27,-2.1,-0.33,0.0
+within_crz,Within the zone,Controls outside Manhattan only,-0.6,-1.78,1.26,0.449
+within_crz,Within the zone,Adjusting for average trip distance,1.04,-0.14,1.66,0.082
+within_crz,Within the zone,Post window 2025 only,1.77,1.09,2.2,0.0
+within_crz,Within the zone,Uber/Lyft trips only,2.77,2.2,3.42,0.0
+within_crz,Within the zone,"Uber/Lyft only, controls exclude spillover ring",2.63,2.14,3.36,0.0
+within_crz,Within the zone,Uber/Lyft only placebo: fake launch 1 Jul 2024,1.41,0.98,1.78,0.0
+within_crz,Within the zone,Placebo: fake launch 1 Jul 2024 (pre-policy data only),1.23,0.75,1.79,0.0
+crz_inbound,Into the zone,"Two-way FE DiD, no seasonality or trend (naive)",3.54,2.92,4.16,0.0
+crz_inbound,Into the zone,Two-way FE DiD + CRZ seasonality,3.41,2.77,4.07,0.0
+crz_inbound,Into the zone,"Same, unweighted",3.11,2.7,3.52,0.0
+crz_inbound,Into the zone,"Primary: imputation DiD, CRZ seasonality + pre-trend",2.16,1.58,2.83,0.0
+crz_inbound,Into the zone,Seasonality only (no pre-trend),3.18,2.52,3.89,0.0
+crz_inbound,Into the zone,Controls exclude the 60th-110th St spillover ring,1.42,0.26,2.58,0.041
+crz_inbound,Into the zone,Controls outside Manhattan only,1.73,0.51,2.67,0.041
+crz_inbound,Into the zone,Adjusting for average trip distance,1.73,1.31,2.07,0.0
+crz_inbound,Into the zone,Post window 2025 only,2.77,2.28,3.3,0.0
+crz_inbound,Into the zone,Uber/Lyft trips only,3.07,2.43,3.52,0.0
+crz_inbound,Into the zone,"Uber/Lyft only, controls exclude spillover ring",2.94,2.53,3.41,0.0
+crz_inbound,Into the zone,Uber/Lyft only placebo: fake launch 1 Jul 2024,0.44,0.06,1.08,0.041
+crz_inbound,Into the zone,Placebo: fake launch 1 Jul 2024 (pre-policy data only),0.29,-0.14,0.79,0.408

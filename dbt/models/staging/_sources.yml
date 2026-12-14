@@ -1,0 +1,18 @@
+version: 2
+
+sources:
+  - name: tlc_raw
+    description: >
+      Monthly NYC Taxi & Limousine Commission trip-record files (Parquet), landed by
+      ingestion/download_tlc.py. On Snowflake and Databricks, ingestion/load_warehouse.py
+      copies them into raw tables (one row per trip, plus the source file name) in the
+      TLC_RAW_SCHEMA schema. On local DuckDB the files are read in place, and schema drift
+      between years (e.g. cbd_congestion_fee, added in 2025) is handled with union_by_name.
+    schema: "{{ target.schema if target.type == 'duckdb' else env_var('TLC_RAW_SCHEMA', 'tlc_raw') }}"
+    meta:
+      external_location: "read_parquet('{{ env_var('TLC_RAW_DIR', '../data/raw') }}/{name}_tripdata_*.parquet', union_by_name = true, filename = true)"
+    tables:
+      - name: yellow
+        description: Yellow medallion taxi trips (one row per metered trip).
+      - name: fhvhv
+        description: High-volume for-hire vehicle trips (Uber, Lyft), one row per trip.

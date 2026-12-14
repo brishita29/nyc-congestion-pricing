@@ -1,0 +1,41 @@
+flags:
+  send_anonymous_usage_stats: false
+
+name: nyc_congestion_pricing
+version: "1.0.0"
+config-version: 2
+profile: nyc_congestion_pricing
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+macro-paths: ["macros"]
+target-path: "target"
+clean-targets: ["target", "dbt_packages"]
+
+vars:
+  # Congestion Relief Zone tolling began Sunday 5 January 2025, 00:00.
+  policy_start_date: "2025-01-05"
+  analysis_start_date: "2023-01-01"
+  # A zone is classed inside the Congestion Relief Zone when at least this share of its
+  # intra-zone trips carry the CBD congestion fee after launch (boundary zones sit between).
+  crz_fee_share_threshold: 0.60
+  boundary_fee_share_threshold: 0.10
+
+models:
+  nyc_congestion_pricing:
+    staging:
+      +materialized: view
+      +schema: staging
+    intermediate:
+      +materialized: table
+      +schema: intermediate
+    marts:
+      +materialized: table
+      +schema: marts
+
+seeds:
+  nyc_congestion_pricing:
+    +schema: reference
+    # Unquoted column names, so LocationID resolves the same on every warehouse.
+    +quote_columns: false

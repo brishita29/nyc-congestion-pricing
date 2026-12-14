@@ -1,0 +1,24 @@
+version: 2
+
+models:
+  - name: stg_tlc__zones
+    description: TLC taxi zones (265 zones plus 2 unknown codes) with borough.
+    columns:
+      - name: zone_id
+        data_tests: [unique, not_null]
+      - name: borough
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ['Manhattan', 'Brooklyn', 'Queens', 'Bronx', 'Staten Island', 'EWR', 'Unknown', 'N/A']
+  - name: stg_tlc__yellow_trips
+    description: Yellow taxi trips in the common trip schema (view over raw Parquet).
+    columns:
+      - name: source_month
+        data_tests: [not_null]
+  - name: stg_tlc__fhvhv_trips
+    description: High-volume FHV trips in the common trip schema (view over raw Parquet).
+    columns:
+      - name: source_month
+        data_tests: [not_null]

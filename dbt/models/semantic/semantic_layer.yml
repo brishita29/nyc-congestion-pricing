@@ -1,0 +1,143 @@
+version: 2
+
+# The metric layer. Every number in the dashboard, the memo and the agent is one of these
+# metrics. Ratios are defined as ratio-of-sums so they aggregate correctly at any grain.
+
+models:
+  - name: metricflow_time_spine
+    description: Daily time spine required by the dbt semantic layer.
+    time_spine:
+      standard_granularity_column: date_day
+    columns:
+      - name: date_day
+        granularity: day
+        data_tests: [unique, not_null]
+
+semantic_models:
+  - name: trips
+    description: Valid NYC taxi and HVFHV trips, daily by pickup zone and drop-off zone class.
+    model: ref('fct_trips_daily_zone')
+    primary_entity: zone_day
+    defaults:
+      agg_time_dimension: trip_date
+    entities:
+      - name: pickup_zone
+        type: foreign
+        expr: pu_zone_id
+    dimensions:
+      - name: trip_date
+        type: time
+        type_params: {time_granularity: day}
+      - name: service
+        type: categorical
+        description: "yellow (medallion taxi) or fhvhv (Uber/Lyft)"
+      - name: provider
+        type: categorical
+      - name: pu_zone_name
+        type: categorical
+        description: Pickup TLC zone name, e.g. 'Midtown Center'
+      - name: pu_borough
+        type: categorical
+      - name: pu_crz_status
+        type: categorical
+        description: crz, boundary, outside, airport, unknown
+      - name: do_crz_status
+        type: categorical
+      - name: trip_flow
+        type: categorical
+        description: within_crz, crz_inbound, crz_outbound, outside_only, other
+      - name: is_weekday
+        type: categorical
+      - name: is_post_policy
+        type: categorical
+        description: True on and after 5 Jan 2025
+    measures:
+      - name: trips
+        agg: sum
+        description: Number of valid trips
+      - name: trip_minutes
+        agg: sum
+      - name: trip_hours
+        agg: sum
+        expr: trip_minutes / 60.0
+      - name: trip_miles
+        agg: sum
+      - name: passenger_fare
+        agg: sum
+        description: Base fare before tolls, taxes, fees and tips (USD)
+      - name: total_paid
+        agg: sum
+        description: Everything the rider paid, including fees and tips (USD)
+      - name: cbd_fee
+        agg: sum
+        description: CBD congestion fee collected on trips (USD)
+      - name: driver_earnings
+        agg: sum
+        description: "Driver pay plus tips (HVFHV); metered fare plus tips (yellow)"
+
+metrics:
+  # Base metrics (one per measure); ratio metrics below are built from these.
+  - name: total_trip_minutes
+    label: Total trip minutes
+    type: simple
+    type_params: {measure: trip_minutes}
+  - name: total_trip_hours
+    label: Total trip hours
+    type: simple
+    type_params: {measure: trip_hours}
+  - name: total_trip_miles
+    label: Total trip miles
+    type: simple
+    type_params: {measure: trip_miles}
+  - name: total_paid
+    label: Total rider spend (USD)
+    type: simple
+    type_params: {measure: total_paid}
+  - name: trips
+    label: Trips
+    type: simple
+    type_params: {measure: trips}
+  - name: avg_speed_mph
+    label: Average trip speed (mph)
+    description: Total trip miles / total trip hours.
+    type: ratio
+    type_params: {numerator: total_trip_miles, denominator: total_trip_hours}
+  - name: avg_trip_minutes
+    label: Average trip time (minutes)
+    type: ratio
+    type_params: {numerator: total_trip_minutes, denominator: trips}
+  - name: minutes_per_mile
+    label: Minutes per mile
+    description: Travel-time intensity; lower is faster. Controls for changes in trip length.
+    type: ratio
+    type_params: {numerator: total_trip_minutes, denominator: total_trip_miles}
+  - name: avg_trip_miles
+    label: Average trip distance (miles)
+    type: ratio
+    type_params: {numerator: total_trip_miles, denominator: trips}
+  - name: zone_fare_revenue
+    label: Fare revenue (USD)
+    description: Sum of base passenger fares for trips picked up in the selected zones.
+    type: simple
+    type_params: {measure: passenger_fare}
+  - name: avg_fare
+    label: Average base fare (USD)
+    type: ratio
+    type_params: {numerator: zone_fare_revenue, denominator: trips}
+  - name: cbd_fee_revenue
+    label: CBD congestion fee collected (USD)
+    type: simple
+    type_params: {measure: cbd_fee}
+  - name: driver_earnings
+    label: Driver earnings (USD)
+    type: simple
+    type_params: {measure: driver_earnings}
+  - name: driver_earnings_per_trip
+    label: Driver earnings per trip (USD)
+    type: ratio
+    type_params: {numerator: driver_earnings, denominator: trips}
+  - name: driver_earnings_per_hour
+    label: Driver earnings per hour on trip (USD)
+    description: Earnings per engaged (passenger-on-board) hour; excludes idle time, which TLC data does not record.
+    type: ratio
+    type_params: {numerator: driver_earnings, denominator: total_trip_hours}
